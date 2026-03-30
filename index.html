@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dopamine Menu | ADHD Task Break</title>
+    <meta name="description" content="The first anti-productivity app designed specifically for ADHD and executive dysfunction. No due dates. No pressure. Just dopamine.">
+    <meta name="keywords" content="adhd, task paralysis, dopamine, executive dysfunction, focus, habit tracker, mental health">
+    <style>
+        :root {
+            --bg-color: #FFF9F2; /* Soft cream/warm white */
+            --text-main: #333333;
+            --text-secondary: #666666;
+            --primary-accent: #FF9B71; /* Warm cheerful orange/pink */
+            --secondary-accent: #A1C4FD; /* Soft calming blue */
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-accent);
+        }
+
+        .logo-icon {
+            font-size: 32px;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 80px 0 100px;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            color: var(--primary-accent);
+        }
+
+        .hero p {
+            font-size: 22px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--text-main);
+            color: white;
+            padding: 16px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.15);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Mock iPhone */
+        .iphone-mockup {
+            width: 300px;
+            height: 600px;
+            background-color: white;
+            border-radius: 40px;
+            border: 12px solid #333;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF9B71 0%, #FFB6A1 100%);
+        }
+
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            width: 120px;
+            height: 25px;
+            background-color: #333;
+            border-bottom-left-radius: 20px;
+            border-bottom-right-radius: 20px;
+            z-index: 10;
+        }
+
+        .mockup-content {
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
+        
+        .mockup-content h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .energy-btn {
+            background: white;
+            color: #333;
+            padding: 15px;
+            border-radius: 20px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            width: 220px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: white;
+            padding: 100px 0;
+            border-radius: 40px 40px 0 0;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.02);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 60px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: var(--bg-color);
+            padding: 40px 30px;
+            border-radius: 30px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: white;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: var(--text-secondary);
+        }
+
+        /* Comparison Section */
+        .comparison {
+            padding: 100px 0;
+            background-color: var(--bg-color);
+        }
+
+        .compare-container {
+            background: white;
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+
+        .compare-row {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+
+        .compare-row:last-child {
+            border-bottom: none;
+        }
+
+        .compare-col {
+            flex: 1;
+            padding: 0 20px;
+        }
+
+        .bad-way { color: #FF6B6B; }
+        .good-way { color: #4CAF50; font-weight: bold; }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+            .hero h1 { font-size: 40px; }
+            .hero p { margin: 0 auto 40px; }
+            .compare-row { flex-direction: column; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                Dopamine Menu
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="hero-text">
+                <h1>No Due Dates.<br><span>No Pressure.</span></h1>
+                <p>The first anti-productivity app designed specifically for ADHD and executive dysfunction. We don't ask "what is due?", we ask "how much energy do you have?"</p>
+                <a href="#download" class="download-btn">Get it on the App Store</a>
+            </div>
+            <div class="hero-image">
+                <div class="iphone-mockup">
+                    <div class="iphone-notch"></div>
+                    <div class="mockup-content">
+                        <h3>Current Energy?</h3>
+                        <div class="energy-btn">⚡️ High Energy</div>
+                        <div class="energy-btn">🔋 Medium</div>
+                        <div class="energy-btn">🪫 Paralysis</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why we're different</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔋</div>
+                    <h3>Energy-Based Menus</h3>
+                    <p>When you have zero energy, we absolutely hide the hard tasks. You'll only see "Appetizers" (like drinking water) or "Desserts" (pure guilt-free rest).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🪄</div>
+                    <h3>AI Task Breakdown</h3>
+                    <p>Got a task that feels too big? Tap the Magic Wand, and our AI will break it down into 5-minute, zero-friction micro-steps to unblock you.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎉</div>
+                    <h3>Instant Dopamine</h3>
+                    <p>No "Overdue" red text. No "Failed" tasks. Finish a task and enjoy a satisfying vibration and confetti. Don't like a task? Just hit "Skip".</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="comparison">
+        <div class="container">
+            <h2 class="section-title">The Anti-Todo List</h2>
+            <div class="compare-container">
+                <div class="compare-row" style="font-weight: bold; border-bottom: 2px solid #eee;">
+                    <div class="compare-col">Traditional Todo Apps</div>
+                    <div class="compare-col">Dopamine Menu</div>
+                </div>
+                <div class="compare-row">
+                    <div class="compare-col bad-way">"You have 14 overdue tasks!" 😰</div>
+                    <div class="compare-col good-way">"No dates. Just do what you can today." 😌</div>
+                </div>
+                <div class="compare-row">
+                    <div class="compare-col bad-way">Sorting by High/Medium Priority</div>
+                    <div class="compare-col good-way">Sorting by High/Low Brain Resistance</div>
+                </div>
+                <div class="compare-row">
+                    <div class="compare-col bad-way">Staring at "Clean the house"</div>
+                    <div class="compare-col good-way">AI breaks it down to "Pick up 1 sock"</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="margin-bottom: 20px;">Stop Doomscrolling. Start Healing.</h2>
+            <p style="color: #aaa; margin-bottom: 30px;">Available soon for iOS.</p>
+            <div style="margin-bottom: 20px;">
+                <a href="privacy.html" style="color: #FF9B71; text-decoration: none; font-size: 14px;">Privacy Policy</a>
+            </div>
+            <p style="font-size: 14px; color: #777;">&copy; 2026 Dopamine Menu. Built for the ADHD brain.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
